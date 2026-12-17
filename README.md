@@ -1,74 +1,48 @@
-# Arabic Sentiment Analysis Report (R) — Formatted Word Package
+# Sentiment Analysis of Algerian Dialect in R
 
-This folder contains a Word-formatted version of the report
-تقرير: تحليل المشاعر للدارجة بلغة R with a university cover header,
-Arabic RTL typography, and a black-and-white academic layout.
+## Overview
 
-## Files
+This report classifies sentences written in Algerian dialect as Positive, Negative, or Neutral.
 
-| File | Description |
-| --- | --- |
-| تقرير_تحليل_المشاعر_للدارجة_بلغة_R.docx | Original source document (unchanged). |
-| تقرير_تحليل_المشاعر_للدارجة_بلغة_R.pdf | Original PDF export. |
-| تقرير_تحليل_المشاعر_للدارجة_بلغة_R_منسق.docx | Formatted Word document. |
-| تقرير_تحليل_المشاعر_للدارجة_بلغة_R_منسق.pdf | Formatted PDF export. |
+## Data
 
-## Layout Details
+The dataset is an Excel file (Workbook1.xlsx) containing about 1,000 rows. Each row includes:
 
-- Page size: A4, 1" left/right/bottom margins, 1.45" top margin.
-- Page border: single black 1.5 pt border around every page.
-- Cover page:
-  - Header with the University of Eloued logo in color on both sides.
-  - Centered header lines: University of Eloued, Faculty of Exact Sciences,
-    Department of Computer Science.
-  - Project title and authors only (Lina Zouari Ahmed, Bey Heyam).
-  - Thin black horizontal rule below the header.
-- Typography:
-  - Latin text: Times New Roman.
-  - Arabic text: Simplified Arabic, RTL, with right-aligned headings and
-    justified body paragraphs.
-  - All document text is black; no document colors or shading.
-- Content pages:
-  - Original report text preserved unchanged.
-  - One manual page break after the cover; content starts on page 2.
-  - Rebuilt table with black borders, white cells, centered columns,
-    bold repeating header row.
-  - Centered page numbers in the footer.
-- University logo: extracted from TP05_Report(1).pdf, cropped from its
-  cover page, and kept in its original colors.
+- The word or phrase.
+- Its polarity: Positive, Negative, or Neutral.
+- Its score: from −3 to +3.
 
-## Requirements
+## Preprocessing
 
-To rebuild or modify the document programmatically:
+- Remove diacritics.
+- Normalize letters (أ إ آ ← ا، ى ← ي، ة ← ه).
+- Remove missing rows and duplicate words.
 
-- Python 3.11+
-- python-docx
-- pymupdf
-- Pillow
-- WPS Office (optional, for DOCX-to-PDF export)
+## Sentence Analysis with the Lexicon
 
-Install the Python packages:
+- Split the sentence into words, checking phrases first (up to 4 words).
+- If a word is not found, try it without "ال", "ها", or "ه".
+- Unknown words receive a score of 0.
+- Sum the scores: positive sum → Positive, negative sum → Negative, zero → Neutral.
 
-pip install python-docx pymupdf Pillow
+Example: "ولد الحرام" → ولد = 0, الحرام = −3 → Negative.
 
-## Regenerating the PDF from the DOCX
+## Machine Learning Experiment
 
-Using WPS Office COM automation in PowerShell:
+Naive Bayes and SVM models were trained to classify individual words using character n-grams of length 2 and 3. They were evaluated with 5-fold cross-validation and compared with a majority-class baseline. These models are not used in the sentence-level result.
 
-$doc = "C:\Users\LAPTA\OneDrive\Documents\work\تقرير_تحليل_المشاعر_للدارجة_بلغة_R_منسق.docx"
-$pdf = "C:\Users\LAPTA\OneDrive\Documents\work\تقرير_تحليل_المشاعر_للدارجة_بلغة_R_منسق.pdf"
+| Model | Accuracy | Macro-F1 |
+| --- | --- | --- |
+| Naive Bayes | — | — |
+| SVM | — | — |
+| Baseline | — | — |
 
-$wps = New-Object -ComObject KWPS.Application
-$wps.Visible = $false
-$d = $wps.Documents.Open($doc, $false, $true)
-$d.ExportAsFixedFormat($pdf, 17)
-$d.Close(0)
-$wps.Quit()
+## Limitations
 
-## Notes
+- Negation, sarcasm, and context are not understood.
+- Unknown words have no effect, so a sentence may appear neutral only because it is unknown.
+- Stripping "ها" or "ه" can sometimes produce another word.
 
-- The original DOCX is never overwritten.
-- Text content is unchanged; only layout, fonts, header, table styling, and
-  the added second author name (Bey Heyam) were applied.
-- The only colored element is the university logo; everything else is black
-  and white.
+## Conclusion and Future Work
+
+The lexicon approach is simple and easy to understand, and its result depends on the richness of the lexicon. Improvements include adding new words, handling negation, and collecting labeled sentences to train a model on full sentences.
