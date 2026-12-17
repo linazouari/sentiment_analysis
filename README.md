@@ -27,15 +27,7 @@ The dataset is an Excel file (Workbook1.xlsx) containing about 1,000 rows. Each 
 
 Example: "ولد الحرام" → ولد = 0, الحرام = −3 → Negative.
 
-## Machine Learning Experiment
 
-Naive Bayes and SVM models were trained to classify individual words using character n-grams of length 2 and 3. They were evaluated with 5-fold cross-validation and compared with a majority-class baseline. These models are not used in the sentence-level result.
-
-| Model | Accuracy | Macro-F1 |
-| --- | --- | --- |
-| Naive Bayes | — | — |
-| SVM | — | — |
-| Baseline | — | — |
 
 ## Limitations
 
